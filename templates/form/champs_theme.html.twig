@@ -144,6 +144,10 @@
 {% block email_row %}{% set inputType = 'email' %}{{ block('text_row') }}{% endblock %}
 {% block password_row %}{% set inputType = 'password' %}{{ block('text_row') }}{% endblock %}
 {% block number_row %}{% set inputType = 'number' %}{{ block('text_row') }}{% endblock %}
+{# IntegerType não herda de TextType nem de NumberType (o pai é FormType): sem
+   um integer_row próprio ele caía no form_row do bootstrap e ignorava o
+   formStyle do usuário. #}
+{% block integer_row %}{% set inputType = 'number' %}{{ block('text_row') }}{% endblock %}
 {% block url_row %}{% set inputType = 'url' %}{{ block('text_row') }}{% endblock %}
 {% block tel_row %}{% set inputType = 'tel' %}{{ block('text_row') }}{% endblock %}
 {% block search_row %}{% set inputType = 'search' %}{{ block('text_row') }}{% endblock %}
