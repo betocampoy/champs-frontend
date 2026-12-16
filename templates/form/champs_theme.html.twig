@@ -204,7 +204,9 @@
             {%- set opts = [] -%}
             {%- for choice in form.vars.choices -%}
                 {%- set choiceLabel = choiceTd is same as(false) ? choice.label : choice.label|trans(choice.labelTranslationParameters|default({}), choiceTd) -%}
-                {%- set opts = opts|merge([{value: choice.value, label: choiceLabel}]) -%}
+                {#- choice_attr com `disabled` (ex.: recurso de plano superior, visível mas indisponível) vira opção desabilitada na macro. -#}
+                {%- set choiceDisabled = choice.attr.disabled is defined and choice.attr.disabled is not same as(false) -%}
+                {%- set opts = opts|merge([{value: choice.value, label: choiceLabel, disabled: choiceDisabled}]) -%}
             {%- endfor -%}
             {%- set fieldLabel = label is defined ? label : form.vars.label -%}
             {%- if fieldLabel is same as(false) -%}
